@@ -117,5 +117,48 @@ Both `main` and `model_A` branches are now on my GitHub repo at:
 https://github.com/ArmandFS/data501_assignment1
 
 
+## Question 4: Model B branch
+
+**Step 1 — Create a new branch locally called `model_B`:**
+```bash
+git branch model_B
+```
+
+**Step 2 — Change to this new branch:**
+```bash
+git checkout model_B
+```
+*(In practice, steps 1 and 2 were run as the single combined command
+`git checkout -b model_B`, which creates and switches in one step.)*
+
+**Step 3 — Edit model to fit model B instead of model A, rename associated file:**
+
+- Renamed `predict_model_A.R` → `predict_model_B.R` via `git mv`, and
+  rewrote it to implement `yB = b·x + c + A·sin(2πfx) + B·cos(2πfx)`.
+- Edited `fit_nonlinear.R`: changed the dispatch condition to
+  `model_type == 'B'`, updated `init_par` to drop the `a` parameter, and
+  pointed the objective function at `predict_model_B()`.
+- Edited `run_script.R`: changed `source("predict_model_A.R")` to
+  `source("predict_model_B.R")`, and set `model_type = "B"` in `start_par`.
+
+**Step 4 — Make sure it runs correctly in the terminal:**
+```bash
+Rscript run_script.R
+```
+Output:
+
+```bash
+[1] "Model type B"
+[1] "model B. BIC= 28.78 AIC= 10.001"
+```
+
+**Step 5 — Store the changes:**
+```bash
+git status
+git add .
+git commit -m "Implement model B: remove quadratic term"
+```
+
+
 
 
