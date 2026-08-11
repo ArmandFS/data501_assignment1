@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.6.12)  11 AUG 2026 16:16
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.6.12)  11 AUG 2026 16:31
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -427,32 +427,41 @@ Package pdftex.def Info: assignment1_data501_dataflow.png  used on input line 16
 <assignment1_data501_sequence.png, id=7, 178.6675pt x 784.9325pt>
 File: assignment1_data501_sequence.png Graphic file (type png)
 <use assignment1_data501_sequence.png>
-Package pdftex.def Info: assignment1_data501_sequence.png  used on input line 174.
+Package pdftex.def Info: assignment1_data501_sequence.png  used on input line 172.
 (pdftex.def)             Requested size: 178.66705pt x 784.93057pt.
 
-LaTeX Warning: Float too large for page by 23.99017pt on input line 176.
+LaTeX Warning: Float too large for page by 23.99017pt on input line 174.
+
+
+Overfull \hbox (7.16035pt too wide) in paragraph at lines 181--185
+[]\T1/lmr/m/n/10 I Cre-ated an empty repos-i-tory at []$https : / / github . com / ArmandFS / data501 _ assignment1$[] (no README/license
+ []
 
 [1
 
-{/Users/armandsurbakti/Library/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/Users/armandsurbakti/Library/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc}] [2 <./assignment1_data501_dataflow.png>] [3 <./assignment1_data501_sequence.png>] (./DATA501_Assignment1.aux)
+{/Users/armandsurbakti/Library/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/Users/armandsurbakti/Library/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc}] [2 <./assignment1_data501_dataflow.png>] [3 <./assignment1_data501_sequence.png>]
+LaTeX Font Info:    Trying to load font information for TS1+lmtt on input line 210.
+(/Users/armandsurbakti/Library/TinyTeX/texmf-dist/tex/latex/lm/ts1lmtt.fd
+File: ts1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+) [4{/Users/armandsurbakti/Library/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-ts1.enc}] (./DATA501_Assignment1.aux)
  ***********
 LaTeX2e <2026-06-01>
 L3 programming layer <2026-05-26>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 11552 strings out of 469157
- 180296 string characters out of 5458739
- 603028 words of memory out of 5000000
- 40394 multiletter control sequences out of 15000+600000
- 656373 words of font info for 64 fonts, out of 8000000 for 9000
+ 11596 strings out of 469157
+ 181059 string characters out of 5458739
+ 604080 words of memory out of 5000000
+ 40431 multiletter control sequences out of 15000+600000
+ 656678 words of font info for 65 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 88i,6n,93p,362b,493s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 88i,6n,93p,463b,493s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </Users/armandsurbakti/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmbx10.pfb></Users/armandsurbakti/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmbx12.pfb></Users/armandsurbakti/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr10.pfb></Users/armandsurbakti/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr12.pfb></Users/armandsurbakti/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr17.pfb></Users/armandsurbakti/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmtk10.pfb></Users/armandsurbakti/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmtt10.pfb>
-Output written on DATA501_Assignment1.pdf (3 pages, 232184 bytes).
+Output written on DATA501_Assignment1.pdf (4 pages, 242776 bytes).
 PDF statistics:
- 76 PDF objects out of 1000 (max. 8388607)
- 52 compressed objects within 1 object stream
- 8 named destinations out of 1000 (max. 500000)
- 27 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 91 PDF objects out of 1000 (max. 8388607)
+ 65 compressed objects within 1 object stream
+ 10 named destinations out of 1000 (max. 500000)
+ 35 words of extra memory for PDF output out of 10000 (max. 10000000)
 
