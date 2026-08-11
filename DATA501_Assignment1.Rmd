@@ -49,12 +49,73 @@ The script ran fine, and fitted model A to the FTIR data.
 
 ## Question 2
 
-Here's the diagram for the dataflow
+Here's the diagram for the dataflow and sequence, made using diagrams.io
 
 ![Dataflow diagram](assignment1_data501_dataflow.png)
 
-
-Here's the sequence diagram.
-
-
 ![Sequence diagram](assignment1_data501_sequence.png)
+
+## Question 3: Connect to GitHub
+
+**Created GitHub repo and connected local repo to it:**
+
+I Created an empty repository at https://github.com/ArmandFS/data501_assignment1
+(no README/license at the moment, to avoid conflicting with existing local history), then I performed:
+
+```bash
+git remote add origin https://github.com/ArmandFS/data501_assignment1
+git branch -M main
+git push -u origin main
+```
+
+Output looks like:
+```bash
+(base) armandsurbakti@Armands-MacBook-Pro-5 Assignment1 % git remote add origin https://github.com/ArmandFS/data501_assignment1
+(base) armandsurbakti@Armands-MacBook-Pro-5 Assignment1 % git branch -M main
+(base) armandsurbakti]@Armands-MacBook-Pro-5Assignment1 % git push -u origin main
+Enumerating objects: 20, done.
+Counting objects: 100% (20/20), done.
+Delta compression using up to 10 threads
+Compressing objects: 100% (19/19), done.
+Writing objects: 100% (20/20), 328.88 KiB | 36.54 MiB/s, done.
+Total 20 (delta 3), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (3/3), done.
+To https://github.com/ArmandFS/data501_assignment1
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+```
+
+
+**Created a new branch called `model_A` and switch to it:**
+
+```bash
+git checkout -b model_A
+```
+
+**Push local repository to GitHub:**
+
+```bash
+git push -u origin model_A
+```
+
+output looks like:
+```bash
+(base) armandsurbakti@Armands-MacBook-Pro-5 Assignment1 % git checkout -b model_A
+Switched to a new branch 'model_A'
+(base) armandsurbakti@Armands-MacBook-Pro-5 Assignment1 % git push -u origin model_A
+Total 0 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: 
+remote: Create a pull request for 'model_A' on GitHub by visiting:
+remote:      https://github.com/ArmandFS/data501_assignment1/pull/new/model_A
+remote: 
+To https://github.com/ArmandFS/data501_assignment1
+ * [new branch]      model_A -> model_A
+branch 'model_A' set up to track 'origin/model_A'.
+```
+
+Both `main` and `model_A` branches are now on my GitHub repo at:
+https://github.com/ArmandFS/data501_assignment1
+
+
+
+
