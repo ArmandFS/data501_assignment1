@@ -1,0 +1,312 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={DATA501\_Assignment1},
+  pdfauthor={Armand Surbakti},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{DATA501\_Assignment1}
+\author{Armand Surbakti}
+\date{2026-08-10}
+
+\begin{document}
+\maketitle
+
+\subsection{Question 1}\label{question-1}
+
+\textbf{Step 1 - Initlize a local git repository:``\,``}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{git}\NormalTok{ init}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Step 2 --- Import the fitting program from the provided GitHub
+repository:}
+
+Files (\texttt{DATA501\_Assignment1\_data.csv},
+\texttt{fit\_nonlinear.R}, \texttt{pipeline.R}, \texttt{plot\_model.R},
+\texttt{predict\_model\_A.R}, \texttt{run\_script.R}) were downloaded
+from \url{https://github.com/DavidHuijser/DATA501-2026-Assignment1} and
+placed in my project directory.
+
+\textbf{Step 3 - Test it by running \texttt{run\_script.R} in the
+terminal:}
+
+I'm using MacOS terminal for this assignment.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{RScript}\NormalTok{ run\_script.R}
+\end{Highlighting}
+\end{Shaded}
+
+Output:
+
+\begin{verbatim}
+ X      x            y
+1 1 2.1000 -0.002588434
+2 2 2.1019 -0.003549547
+3 3 2.1038 -0.004819118
+4 4 2.1057 -0.002949365
+5 5 2.1076 -0.001328086
+6 6 2.1095  0.001291946
+[1] "Model type A"
+[1] "model A. BIC= 34.536  AIC= 12.001"
+\end{verbatim}
+
+The script ran fine, and fitted model A to the FTIR data.
+
+\subsection{Question 2}\label{question-2}
+
+Here's the diagram for the dataflow and sequence, made using diagrams.io
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio]{assignment1_data501_dataflow.png}}
+\caption{Dataflow diagram}
+\end{figure}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio]{assignment1_data501_sequence.png}}
+\caption{Sequence diagram}
+\end{figure}
+
+\subsection{Question 3: Connect to
+GitHub}\label{question-3-connect-to-github}
+
+\textbf{Created GitHub repo and connected local repo to it:}
+
+I Created an empty repository at
+\url{https://github.com/ArmandFS/data501_assignment1} (no README/license
+at the moment, to avoid conflicting with existing local history), then I
+performed:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{git}\NormalTok{ remote add origin https://github.com/ArmandFS/data501\_assignment1}
+\FunctionTok{git}\NormalTok{ branch }\AttributeTok{{-}M}\NormalTok{ main}
+\FunctionTok{git}\NormalTok{ push }\AttributeTok{{-}u}\NormalTok{ origin main}
+\end{Highlighting}
+\end{Shaded}
+
+Output looks like:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{(}\ExtensionTok{base}\KeywordTok{)} \ExtensionTok{armandsurbakti@Armands{-}MacBook{-}Pro{-}5}\NormalTok{ Assignment1 \% git remote add origin https://github.com/ArmandFS/data501\_assignment1}
+\KeywordTok{(}\ExtensionTok{base}\KeywordTok{)} \ExtensionTok{armandsurbakti@Armands{-}MacBook{-}Pro{-}5}\NormalTok{ Assignment1 \% git branch }\AttributeTok{{-}M}\NormalTok{ main}
+\KeywordTok{(}\ExtensionTok{base}\KeywordTok{)} \ExtensionTok{armandsurbakti]@Armands{-}MacBook{-}Pro{-}5Assignment1}\NormalTok{ \% git push }\AttributeTok{{-}u}\NormalTok{ origin main}
+\ExtensionTok{Enumerating}\NormalTok{ objects: 20, done.}
+\ExtensionTok{Counting}\NormalTok{ objects: 100\% }\ErrorTok{(}\ExtensionTok{20/20}\KeywordTok{)}\ExtensionTok{,}\NormalTok{ done.}
+\ExtensionTok{Delta}\NormalTok{ compression using up to 10 threads}
+\ExtensionTok{Compressing}\NormalTok{ objects: 100\% }\ErrorTok{(}\ExtensionTok{19/19}\KeywordTok{)}\ExtensionTok{,}\NormalTok{ done.}
+\ExtensionTok{Writing}\NormalTok{ objects: 100\% }\ErrorTok{(}\ExtensionTok{20/20}\KeywordTok{)}\ExtensionTok{,}\NormalTok{ 328.88 KiB }\KeywordTok{|} \ExtensionTok{36.54}\NormalTok{ MiB/s, done.}
+\ExtensionTok{Total}\NormalTok{ 20 }\ErrorTok{(}\ExtensionTok{delta}\NormalTok{ 3}\KeywordTok{)}\ExtensionTok{,}\NormalTok{ reused 0 }\ErrorTok{(}\ExtensionTok{delta}\NormalTok{ 0}\KeywordTok{)}\ExtensionTok{,}\NormalTok{ pack{-}reused 0 }\ErrorTok{(}\ExtensionTok{from}\NormalTok{ 0}\KeywordTok{)}
+\ExtensionTok{remote:}\NormalTok{ Resolving deltas: 100\% }\ErrorTok{(}\ExtensionTok{3/3}\KeywordTok{)}\ExtensionTok{,}\NormalTok{ done.}
+\ExtensionTok{To}\NormalTok{ https://github.com/ArmandFS/data501\_assignment1}
+ \ExtensionTok{*}\NormalTok{ [new branch]      main }\AttributeTok{{-}}\OperatorTok{\textgreater{}}\NormalTok{ main}
+\ExtensionTok{branch} \StringTok{\textquotesingle{}main\textquotesingle{}}\NormalTok{ set up to track }\StringTok{\textquotesingle{}origin/main\textquotesingle{}}\NormalTok{.}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Created a new branch called \texttt{model\_A} and switch to it:}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{git}\NormalTok{ checkout }\AttributeTok{{-}b}\NormalTok{ model\_A}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Push local repository to GitHub:}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{git}\NormalTok{ push }\AttributeTok{{-}u}\NormalTok{ origin model\_A}
+\end{Highlighting}
+\end{Shaded}
+
+output looks like:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{(}\ExtensionTok{base}\KeywordTok{)} \ExtensionTok{armandsurbakti@Armands{-}MacBook{-}Pro{-}5}\NormalTok{ Assignment1 \% git checkout }\AttributeTok{{-}b}\NormalTok{ model\_A}
+\ExtensionTok{Switched}\NormalTok{ to a new branch }\StringTok{\textquotesingle{}model\_A\textquotesingle{}}
+\KeywordTok{(}\ExtensionTok{base}\KeywordTok{)} \ExtensionTok{armandsurbakti@Armands{-}MacBook{-}Pro{-}5}\NormalTok{ Assignment1 \% git push }\AttributeTok{{-}u}\NormalTok{ origin model\_A}
+\ExtensionTok{Total}\NormalTok{ 0 }\ErrorTok{(}\ExtensionTok{delta}\NormalTok{ 0}\KeywordTok{)}\ExtensionTok{,}\NormalTok{ reused 0 }\ErrorTok{(}\ExtensionTok{delta}\NormalTok{ 0}\KeywordTok{)}\ExtensionTok{,}\NormalTok{ pack{-}reused 0 }\ErrorTok{(}\ExtensionTok{from}\NormalTok{ 0}\KeywordTok{)}
+\ExtensionTok{remote:} 
+\ExtensionTok{remote:}\NormalTok{ Create a pull request for }\StringTok{\textquotesingle{}model\_A\textquotesingle{}}\NormalTok{ on GitHub by visiting:}
+\ExtensionTok{remote:}\NormalTok{      https://github.com/ArmandFS/data501\_assignment1/pull/new/model\_A}
+\ExtensionTok{remote:} 
+\ExtensionTok{To}\NormalTok{ https://github.com/ArmandFS/data501\_assignment1}
+ \ExtensionTok{*}\NormalTok{ [new branch]      model\_A }\AttributeTok{{-}}\OperatorTok{\textgreater{}}\NormalTok{ model\_A}
+\ExtensionTok{branch} \StringTok{\textquotesingle{}model\_A\textquotesingle{}}\NormalTok{ set up to track }\StringTok{\textquotesingle{}origin/model\_A\textquotesingle{}}\NormalTok{.}
+\end{Highlighting}
+\end{Shaded}
+
+Both \texttt{main} and \texttt{model\_A} branches are now on my GitHub
+repo at: \url{https://github.com/ArmandFS/data501_assignment1}
+
+\subsection{Question 4}\label{question-4}
+
+\textbf{Step 1, Created and switch to model\_B branch:}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{git}\NormalTok{ checkout main}
+\FunctionTok{git}\NormalTok{ checkout }\AttributeTok{{-}b}\NormalTok{ model\_B}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Step 2 --- Edit the files (rename predict file, update
+fit\_nonlinear.R and run\_script.R to implement Model B, yB = b·x + c +
+A·sin(2πfx) + B·cos(2πfx)):}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{git}\NormalTok{ mv predict\_model\_A.R predict\_model\_B.R}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Step 3}
+
+I removed all instances of model A with model B, and removed the
+quadratic terms.
+
+\textbf{Step 4 --- Test:}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{Rscript}\NormalTok{ run\_script.R}
+\end{Highlighting}
+\end{Shaded}
+
+Output:
+
+\begin{verbatim}
+(base) armandsurbakti@Armands-MacBook-Pro-5 Assignment1 % Rscript run_script.R
+  X      x            y
+1 1 2.1000 -0.002588434
+2 2 2.1019 -0.003549547
+3 3 2.1038 -0.004819118
+4 4 2.1057 -0.002949365
+5 5 2.1076 -0.001328086
+6 6 2.1095  0.001291946
+[1] "Model type B"
+[1] "model B. BIC= 28.78  AIC= 10.001"
+\end{verbatim}
+
+\textbf{Step 5 --- Commit:}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{git}\NormalTok{ status}
+\FunctionTok{git}\NormalTok{ add .}
+\FunctionTok{git}\NormalTok{ commit }\AttributeTok{{-}m} \StringTok{"Implement model B: remove quadratic term"}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{Question 5}\label{question-5}
+
+\end{document}

@@ -1,0 +1,210 @@
+---
+title: "DATA501_Assignment1"
+author: "Armand Surbakti"
+date: "2026-08-10"
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## Question 1
+
+
+**Step 1 - Initlize a local git repository:""**
+
+
+```bash
+git init
+```
+
+**Step 2 — Import the fitting program from the provided GitHub repository:**
+
+Files (`DATA501_Assignment1_data.csv`, `fit_nonlinear.R`, `pipeline.R`, `plot_model.R`, `predict_model_A.R`, `run_script.R`) were downloaded from https://github.com/DavidHuijser/DATA501-2026-Assignment1 and placed in my project directory.
+
+**Step 3 - Test it by running `run_script.R` in the terminal:**
+
+I'm using MacOS terminal for this assignment.
+
+```bash
+RScript run_script.R
+```
+
+Output:
+
+```
+ X      x            y
+1 1 2.1000 -0.002588434
+2 2 2.1019 -0.003549547
+3 3 2.1038 -0.004819118
+4 4 2.1057 -0.002949365
+5 5 2.1076 -0.001328086
+6 6 2.1095  0.001291946
+[1] "Model type A"
+[1] "model A. BIC= 34.536  AIC= 12.001"
+```
+
+The script ran fine, and fitted model A to the FTIR data.
+
+## Question 2
+
+Here's the diagram for the dataflow and sequence, made using diagrams.io
+
+![Dataflow diagram](assignment1_data501_dataflow.png)
+
+![Sequence diagram](assignment1_data501_sequence.png)
+
+## Question 3: Connect to GitHub
+
+**Created GitHub repo and connected local repo to it:**
+
+I Created an empty repository at https://github.com/ArmandFS/data501_assignment1
+(no README/license at the moment, to avoid conflicting with existing local history), then I performed:
+
+```bash
+git remote add origin https://github.com/ArmandFS/data501_assignment1
+git branch -M main
+git push -u origin main
+```
+
+Output looks like:
+```bash
+(base) armandsurbakti@Armands-MacBook-Pro-5 Assignment1 % git remote add origin https://github.com/ArmandFS/data501_assignment1
+(base) armandsurbakti@Armands-MacBook-Pro-5 Assignment1 % git branch -M main
+(base) armandsurbakti]@Armands-MacBook-Pro-5Assignment1 % git push -u origin main
+Enumerating objects: 20, done.
+Counting objects: 100% (20/20), done.
+Delta compression using up to 10 threads
+Compressing objects: 100% (19/19), done.
+Writing objects: 100% (20/20), 328.88 KiB | 36.54 MiB/s, done.
+Total 20 (delta 3), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (3/3), done.
+To https://github.com/ArmandFS/data501_assignment1
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+```
+
+
+**Created a new branch called `model_A` and switch to it:**
+
+```bash
+git checkout -b model_A
+```
+
+**Push local repository to GitHub:**
+
+```bash
+git push -u origin model_A
+```
+
+output looks like:
+```bash
+(base) armandsurbakti@Armands-MacBook-Pro-5 Assignment1 % git checkout -b model_A
+Switched to a new branch 'model_A'
+(base) armandsurbakti@Armands-MacBook-Pro-5 Assignment1 % git push -u origin model_A
+Total 0 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: 
+remote: Create a pull request for 'model_A' on GitHub by visiting:
+remote:      https://github.com/ArmandFS/data501_assignment1/pull/new/model_A
+remote: 
+To https://github.com/ArmandFS/data501_assignment1
+ * [new branch]      model_A -> model_A
+branch 'model_A' set up to track 'origin/model_A'.
+```
+
+Both `main` and `model_A` branches are now on my GitHub repo at:
+https://github.com/ArmandFS/data501_assignment1
+
+## Question 4
+
+**Step 1, Created and switch to model_B branch:**
+
+```bash
+git checkout main
+git checkout -b model_B
+```
+
+**Step 2 — Edit the files (rename predict file, update fit_nonlinear.R and run_script.R to implement Model B, yB = b·x + c + A·sin(2πfx) + B·cos(2πfx)):**
+
+```bash
+git mv predict_model_A.R predict_model_B.R
+```
+
+**Step 3**
+
+I removed all instances of model A with model B, and removed the quadratic terms. 
+
+**Step 4 — Test:**
+
+```bash
+Rscript run_script.R
+```
+
+Output:
+
+```
+(base) armandsurbakti@Armands-MacBook-Pro-5 Assignment1 % Rscript run_script.R
+  X      x            y
+1 1 2.1000 -0.002588434
+2 2 2.1019 -0.003549547
+3 3 2.1038 -0.004819118
+4 4 2.1057 -0.002949365
+5 5 2.1076 -0.001328086
+6 6 2.1095  0.001291946
+[1] "Model type B"
+[1] "model B. BIC= 28.78  AIC= 10.001"
+```
+
+**Step 5 — Commit:**
+
+```bash
+git status
+git add .
+git commit -m "Implement model B: remove quadratic term"
+```
+
+## Question 5
+
+**Step 1 — Switch to main and create model_C:**
+
+```bash
+git switch -c model_C main
+git mv predict_model_A.R predict_model_C.R
+```
+
+**Step 2 - Change and remove linear functions in predict_model_C.R**
+
+Adjust the rest of the files and run: 
+
+```bash
+ Rscript run_script.R
+```
+
+Output:
+```
+(base) armandsurbakti@Armands-MacBook-Pro-5 Assignment1 % Rscript run_script.R
+  X      x            y
+1 1 2.1000 -0.002588434
+2 2 2.1019 -0.003549547
+3 3 2.1038 -0.004819118
+4 4 2.1057 -0.002949365
+5 5 2.1076 -0.001328086
+6 6 2.1095  0.001291946
+[1] "Model type C"
+[1] "model C. BIC= 28.78  AIC= 10.001
+```
+
+**Step 3 — Git commands to store progress:**
+
+```bash
+git status
+git add .
+git commit -m "Implement model C: remove linear term"
+```
+
+## Question 6
+
+
+
+
