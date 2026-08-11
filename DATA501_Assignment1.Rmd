@@ -166,6 +166,45 @@ git commit -m "Implement model B: remove quadratic term"
 
 ## Question 5
 
+**Step 1 — Switch to main and create model_C:**
+
+```bash
+git switch -c model_C main
+git mv predict_model_A.R predict_model_C.R
+```
+
+**Step 2 - Change and remove linear functions in predict_model_C.R**
+
+Adjust the rest of the files and run: 
+
+```bash
+ Rscript run_script.R
+```
+
+Output:
+```
+(base) armandsurbakti@Armands-MacBook-Pro-5 Assignment1 % Rscript run_script.R
+  X      x            y
+1 1 2.1000 -0.002588434
+2 2 2.1019 -0.003549547
+3 3 2.1038 -0.004819118
+4 4 2.1057 -0.002949365
+5 5 2.1076 -0.001328086
+6 6 2.1095  0.001291946
+[1] "Model type C"
+[1] "model C. BIC= 28.78  AIC= 10.001
+```
+
+**Step 3 — Git commands to store progress:**
+
+```bash
+git status
+git add .
+git commit -m "Implement model C: remove linear term"
+```
+
+## Question 6
+
 
 
 
