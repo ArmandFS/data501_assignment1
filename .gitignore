@@ -2,3 +2,8 @@
 Rplots.pdf
 .Rhistory
 .RData
+*.aux
+*.knit.md
+*.tex
+*.log
+.Rproj.user/
