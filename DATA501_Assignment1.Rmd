@@ -9,5 +9,52 @@ output: pdf_document
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
-## R Markdown
+## Question 1
 
+
+**Step 1 - Initlize a local git repository:""**
+
+
+```bash
+git init
+```
+
+**Step 2 — Import the fitting program from the provided GitHub repository:**
+
+Files (`DATA501_Assignment1_data.csv`, `fit_nonlinear.R`, `pipeline.R`, `plot_model.R`, `predict_model_A.R`, `run_script.R`) were downloaded from https://github.com/DavidHuijser/DATA501-2026-Assignment1 and placed in my project directory.
+
+**Step 3 - Test it by running `run_script.R` in the terminal:**
+
+I'm using MacOS terminal for this assignment.
+
+```bash
+RScript run_script.R
+```
+
+Output:
+
+```
+ X      x            y
+1 1 2.1000 -0.002588434
+2 2 2.1019 -0.003549547
+3 3 2.1038 -0.004819118
+4 4 2.1057 -0.002949365
+5 5 2.1076 -0.001328086
+6 6 2.1095  0.001291946
+[1] "Model type A"
+[1] "model A. BIC= 34.536  AIC= 12.001"
+```
+
+The script ran fine, and fitted model A to the FTIR data.
+
+## Question 2
+
+Here's the diagram for the dataflow
+
+![Dataflow diagram](assignment1_data501_dataflow.png)
+
+
+Here's the sequence diagram.
+
+
+![Sequence diagram](assignment1_data501_sequence.png)
